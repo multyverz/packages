@@ -55,6 +55,6 @@ export function requireDevAuth(
     return
   }
 
-  ;(req as AuthenticatedRequest).orgId = process.env['RTK_ORG_ID'] ?? 'dev-org'
+  ;(req as AuthenticatedRequest).orgId = process.env['DEFAULT_ORG_ID'] ?? 'dev-org'
   next()
 }

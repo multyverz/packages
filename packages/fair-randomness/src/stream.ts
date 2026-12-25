@@ -87,9 +87,10 @@ export function formatFairStreamMessage(ctx: Omit<FairStreamContext, 'serverSeed
 
 /**
  * Predetermined future drand quicknet round selection rule (§5.1):
- * Selects a round whose scheduled emission time (`genesis + (round - 1) * 3s`) is strictly after `acceptCutoffMs`
- * by at least `futureRoundOffsetPeriods` periods (`>= 1`), ensuring player inputs and liability are frozen before
- * the scheduled beacon pulse exists.
+ * Selects the `k`-th (`k = futureRoundOffsetPeriods >= 1`) quicknet round whose scheduled emission time
+ * (`genesis + (round - 1) * 3s`) is strictly greater than `acceptCutoffMs` (`R = floor((cutoffSec - genesis) / 3) + 1 + k`).
+ * The resulting emission lead satisfies `(k - 1) * 3,000 ms < drandQuicknetRoundUnixMs(R) - acceptCutoffMs <= k * 3,000 ms`
+ * (pass `futureRoundOffsetPeriods >= 2` when at least one full `3,000 ms` period of margin is required).
  */
 export function selectFutureDrandQuicknetRound(
   acceptCutoffMs: number,

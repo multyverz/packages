@@ -44,6 +44,9 @@ const EXPECTED_PACKAGES = [
     version: '1.0.2',
     license: 'MIT',
     tarball: 'multyverz-multiplayer-protocol-1.0.2.tgz',
+    bitComponentId: 'multyverz.multiplayer/multiplayer-protocol',
+    bitBitmapKey: 'multiplayer-protocol',
+    bitScope: 'multyverz.multiplayer',
     requiredExtraFiles: ['contract.lock.json'],
   },
   {
@@ -52,6 +55,9 @@ const EXPECTED_PACKAGES = [
     version: '1.0.2',
     license: 'MIT',
     tarball: 'multyverz-multiplayer-rules-sdk-1.0.2.tgz',
+    bitComponentId: 'multyverz.multiplayer/multiplayer-rules-sdk',
+    bitBitmapKey: 'multiplayer-rules-sdk',
+    bitScope: 'multyverz.multiplayer',
   },
   {
     name: '@multyverz/multiplayer-plugin-adapter',
@@ -59,6 +65,9 @@ const EXPECTED_PACKAGES = [
     version: '1.0.2',
     license: 'MIT',
     tarball: 'multyverz-multiplayer-plugin-adapter-1.0.2.tgz',
+    bitComponentId: 'multyverz.multiplayer/multiplayer-plugin-adapter',
+    bitBitmapKey: 'multiplayer-plugin-adapter',
+    bitScope: 'multyverz.multiplayer',
   },
   {
     name: '@multyverz/fair-randomness',
@@ -66,6 +75,9 @@ const EXPECTED_PACKAGES = [
     version: '1.0.2',
     license: 'Apache-2.0',
     tarball: 'multyverz-fair-randomness-1.0.2.tgz',
+    bitComponentId: 'multyverz.fairness/fair-randomness',
+    bitBitmapKey: 'fair-randomness',
+    bitScope: 'multyverz.fairness',
   },
   {
     name: '@multyverz/combat',
@@ -73,6 +85,9 @@ const EXPECTED_PACKAGES = [
     version: '1.0.0',
     license: 'Apache-2.0',
     tarball: 'multyverz-combat-1.0.0.tgz',
+    bitComponentId: 'multyverz.combat/combat',
+    bitBitmapKey: 'combat',
+    bitScope: 'multyverz.combat',
     requiredExtraFiles: ['MOTIONS.md', 'AGENTS.md'],
   },
 ];
@@ -150,6 +165,12 @@ try {
     }
     if (pkg.publishConfig?.access !== 'public') {
       errors.push(`[${spec.name}] Missing publishConfig.access === "public"`);
+    }
+    if (spec.bitComponentId && pkg.bit?.componentId !== spec.bitComponentId) {
+      errors.push(`[${spec.name}] Expected bit.componentId "${spec.bitComponentId}", got ${JSON.stringify(pkg.bit)}`);
+    }
+    if (fs.existsSync(path.resolve(process.cwd(), 'packages', spec.dir, '.bitmap'))) {
+      errors.push(`[${spec.name}] Stale nested .bitmap must not exist inside packages/${spec.dir}`);
     }
     const sourceManifestPath = path.resolve(process.cwd(), 'packages', spec.dir, 'package.json');
     if (fs.existsSync(sourceManifestPath)) {
@@ -237,6 +258,38 @@ try {
 
   if (checkedCount === 0) {
     errors.push(`No matching @multyverz/* tarballs found in ${tarballDir}`);
+  }
+
+  // Verify self-contained Bit workspace metadata when running inside the monorepo
+  const bitWorkspacePath = path.resolve(process.cwd(), 'bit', 'workspace.jsonc');
+  const bitBitmapPath = path.resolve(process.cwd(), 'bit', '.bitmap');
+  if (!partial) {
+    if (!fs.existsSync(bitWorkspacePath) || !fs.existsSync(bitBitmapPath)) {
+      errors.push('[bit] Missing bit/workspace.jsonc or bit/.bitmap in monorepo');
+    } else {
+      const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
+      const bitWs = JSON.parse(stripComments(fs.readFileSync(bitWorkspacePath, 'utf8')));
+      const nobleDep = bitWs['teambit.dependencies/dependency-resolver']?.policy?.dependencies?.['@noble/curves'];
+      if (nobleDep !== '1.9.1') {
+        errors.push(`[bit] Expected @noble/curves: "1.9.1" in bit/workspace.jsonc, got ${JSON.stringify(nobleDep)}`);
+      }
+      const bitmap = JSON.parse(stripComments(fs.readFileSync(bitBitmapPath, 'utf8')));
+      for (const spec of EXPECTED_PACKAGES.filter((p) => p.bitBitmapKey)) {
+        const entry = bitmap[spec.bitBitmapKey];
+        if (!entry) {
+          errors.push(`[bit] Missing ${spec.bitBitmapKey} in bit/.bitmap`);
+          continue;
+        }
+        const effectiveScope = entry.scope || entry.defaultScope;
+        if (effectiveScope !== spec.bitScope) {
+          errors.push(`[bit] Expected scope ${spec.bitScope} on ${spec.bitBitmapKey}, got ${effectiveScope}`);
+        }
+        const stagedVer = entry.nextVersion?.version ?? entry.version;
+        if (stagedVer !== spec.version) {
+          errors.push(`[bit] Expected staged version ${spec.version} on ${spec.bitBitmapKey}, got ${stagedVer}`);
+        }
+      }
+    }
   }
 
   if (errors.length > 0) {

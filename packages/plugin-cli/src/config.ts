@@ -35,7 +35,13 @@ function saveConfig(config: CliConfig): void {
 }
 
 export function getConfig(): CliConfig {
-  return loadConfig()
+  const stored = loadConfig()
+  const envServer = process.env['PLUGIN_CLI_SERVER_URL']?.trim()
+  const envKey = process.env['PLUGIN_CLI_API_KEY']?.trim()
+  return {
+    serverURL: (envServer || stored.serverURL).replace(/\/+$/, ''),
+    apiKey: envKey || stored.apiKey,
+  }
 }
 
 export function setConfigValue(key: keyof CliConfig, value: string): void {

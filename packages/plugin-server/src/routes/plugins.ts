@@ -18,7 +18,6 @@ import type { AuthenticatedRequest } from '../middleware/auth'
 
 export const pluginsRouter: ReturnType<typeof Router> = Router()
 const upload = multer({ preservePath: true, storage: multer.memoryStorage(), limits: { fileSize: 50 * 1024 * 1024 } })
-const storage = createStorageAdapter()
 
 // Runs before any :id handler, including multipart parsing.
 pluginsRouter.param('id', async (req, res, next, id: string) => {
@@ -35,9 +34,9 @@ pluginsRouter.param('id', async (req, res, next, id: string) => {
   next()
 })
 
-// ─── Serialise DB record to RTKPlugin-compatible shape ────────────────────────
+// ─── Serialise DB record to client plugin record shape ────────────────────────
 
-function toRTKPlugin(record: Awaited<ReturnType<typeof getPluginById>>) {
+function toServerPlugin(record: Awaited<ReturnType<typeof getPluginById>>) {
   if (!record) return null
   return {
     id: record.id,
@@ -66,13 +65,13 @@ pluginsRouter.get('/user', async (req, res) => {
     return
   }
   const plugins = await getPluginsByOrg(orgId, published === undefined ? undefined : published === 'true')
-  res.json({ success: true, data: plugins.map(toRTKPlugin) })
+  res.json({ success: true, data: plugins.map(toServerPlugin) })
 })
 
 // ─── GET /v2/plugins/:id ──────────────────────────────────────────────────────
 
 pluginsRouter.get('/:id', async (req, res) => {
-  res.json({ success: true, data: toRTKPlugin(res.locals.plugin) })
+  res.json({ success: true, data: toServerPlugin(res.locals.plugin) })
 })
 
 // ─── POST /v2/plugins ─────────────────────────────────────────────────────────
@@ -110,7 +109,7 @@ pluginsRouter.post('/', async (req, res) => {
     type: 'plugin',
   })
 
-  res.status(201).json({ success: true, data: toRTKPlugin(plugin) })
+  res.status(201).json({ success: true, data: toServerPlugin(plugin) })
 })
 
 // ─── PUT /v2/plugins/:id ──────────────────────────────────────────────────────
@@ -133,7 +132,7 @@ pluginsRouter.put('/:id', async (req, res) => {
   if (body.data.tags !== undefined) updates['tags'] = body.data.tags
 
   const plugin = await updatePlugin(req.params['id']!, updates)
-  res.json({ success: true, data: toRTKPlugin(plugin) })
+  res.json({ success: true, data: toServerPlugin(plugin) })
 })
 
 // ─── DELETE /v2/plugins/:id ───────────────────────────────────────────────────
@@ -173,7 +172,7 @@ pluginsRouter.post(
     }
 
     // Upload files to storage
-    const serverBaseURL = process.env['STORAGE_PUBLIC_URL'] ?? 'http://localhost:3001'
+    const storage = createStorageAdapter()
     const uploads = []
     const paths = new Set<string>()
     for (const file of files) {
@@ -198,8 +197,8 @@ pluginsRouter.post(
     }
     await insertAssets(uploads.map(({ buffer, ...metadata }) => metadata))
 
-    // Update plugin's baseURL to point at the new version's assets
-    const newBaseURL = `${serverBaseURL}/assets/${pluginId}/${version}`
+    // Update plugin's baseURL using the configured storage adapter's public URL mapping
+    const newBaseURL = storage.publicUrl(`${pluginId}/${version}`)
     const updated = await updatePlugin(pluginId, {
       published: true,
       version,
@@ -245,5 +244,5 @@ pluginsRouter.post('/:id/dev', async (req, res) => {
     return
   }
   const plugin = await updatePlugin(req.params['id']!, { dev_url: body.data.devURL })
-  res.json({ success: true, data: toRTKPlugin(plugin) })
+  res.json({ success: true, data: toServerPlugin(plugin) })
 })

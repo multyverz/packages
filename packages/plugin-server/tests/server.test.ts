@@ -2,7 +2,7 @@
 import { once } from 'node:events'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createApp } from '../src/index'
-import { LocalStorageAdapter } from '../src/storage'
+import { LocalStorageAdapter, S3StorageAdapter, createStorageAdapter } from '../src/storage'
 import { assetPath } from '../src/paths'
 
 const request = globalThis.fetch
@@ -73,7 +73,7 @@ it('denies all seven cross-tenant operations before any plugin mutation', async 
 it('uses the static development token and forwards optional boolean filters', async ({ onTestFinished }) => {
   vi.stubEnv('NODE_ENV', 'development')
   vi.stubEnv('SKIP_AUTH', 'false')
-  vi.stubEnv('RTK_ORG_ID', 'owner')
+  vi.stubEnv('DEFAULT_ORG_ID', 'owner')
   const { call, close } = await serve()
   onTestFinished(close)
   expect((await call('GET', '/v2/plugins/abc', undefined, 'bad')).status).toBe(401)
@@ -103,9 +103,19 @@ it('rejects traversal before asset lookup, metadata updates or file writes', asy
   expect(assetPath('a\\b')).toBeNull()
 })
 
-it('contains all local storage operations', async () => {
-  const storage = new LocalStorageAdapter('.', 'http://localhost')
+it('contains all local storage operations and requires STORAGE_PUBLIC_URL on S3/R2', async () => {
+  const storage = new LocalStorageAdapter('.', 'http://localhost:3001/')
+  expect(storage.publicUrl('abc/1.0.0')).toBe('http://localhost:3001/assets/abc/1.0.0')
   await expect(storage.get('../outside')).rejects.toThrow('Invalid storage key')
   await expect(storage.put('../outside', Buffer.alloc(0))).rejects.toThrow('Invalid storage key')
   await expect(storage.delete('../outside')).rejects.toThrow('Invalid storage key')
+
+  vi.stubEnv('STORAGE_ADAPTER', 'r2')
+  vi.stubEnv('STORAGE_PUBLIC_URL', '')
+  expect(createStorageAdapter).toThrow('STORAGE_PUBLIC_URL')
+
+  vi.stubEnv('STORAGE_PUBLIC_URL', 'https://cdn.plugins.example/')
+  const s3 = createStorageAdapter()
+  expect(s3).toBeInstanceOf(S3StorageAdapter)
+  expect(s3.publicUrl('abc/1.0.0')).toBe('https://cdn.plugins.example/abc/1.0.0')
 })

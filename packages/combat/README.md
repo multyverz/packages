@@ -5,7 +5,7 @@ Deterministic `60 Hz` two-fighter combat simulation, 5-point skeletal capsule/sp
 * **Staged Release Version:** `1.0.0`
 * **Registry Status:** Staged initial public release for npm (`@multyverz/combat@1.0.0`) and Bit Cloud (`multyverz.combat/combat@1.0.0`); not yet live on either registry prior to pre-publish gate sign-off.
 * **Runtime Dependencies:** `0`
-* **Environments:** Browser (ES2022+), Node.js `>= 20`, authoritative multiplayer rooms, and QuickJS-WASM (`CreatorMatchRoom` / Forge Gauntlet `G-MP-01..06`)
+* **Environments:** Browser (ES2022+), Node.js `>= 20`, authoritative multiplayer rooms, and QuickJS-WASM (`16 MiB` isolate verified in `test/quickjs.test.mjs`)
 * **Fairness Standard:** `MVZ-PFG-v1` compliant (zero `Math.random()`, zero wall-clock globals, integer-millimetre root positions, strict IEEE-754 arithmetic)
 * **License:** `Apache-2.0`
 
@@ -17,7 +17,7 @@ Deterministic `60 Hz` two-fighter combat simulation, 5-point skeletal capsule/sp
 
 1. **Integer-Millimetre Axial Kinematics:** Root positions (`actor.x`), movement strides, stage half-widths (`halfWidth`), starting separation (`gap`), body-width separation (`minGap`), reach thresholds, and hit/block pushback distances are exact integers in millimetres.
 2. **Simultaneous Hit Symmetry:** Contacts for both fighters (`0` and `1`) are evaluated against the pre-impact actor snapshot before either hit mutates health, stun, clip state, or position. Same-tick strikes trade symmetrically regardless of player slot order.
-3. **Zero Ambient Authority & Zero-Allocation Skeletal Sweep:** Runtime modules (`index.mjs`, `skeletal.mjs`, `history.mjs`) use relative imports only and never access `Date`, `performance`, `Math.random`, `crypto`, `structuredClone`, `fetch`, or `WebSocket`. `skeletalContact` freezes pose tracks at startup and evaluates 5-substep segment-to-sphere/capsule distances using pure scalar arithmetic with zero per-tick array allocations. Run `npm run bench` (`node examples/benchmark.mjs`) to verify execution and throughput with ambient globals deleted.
+3. **Zero Ambient Authority & Zero-Per-Tick-Allocation Skeletal Sweep:** Runtime modules (`index.mjs`, `skeletal.mjs`, `history.mjs`) use relative imports only and never access `Date`, `performance`, `Math.random`, `crypto`, `structuredClone`, `fetch`, or `WebSocket`. `skeletalContact(tracks, radii?)` deep-copies and freezes pose tracks once at construction time, then evaluates 5-substep segment-to-sphere/capsule distances using pure scalar arithmetic with zero per-tick array allocations during `detect()`. Bit-identical execution between V8 and a `16 MiB` `QuickJS-WASM` isolate is verified in `test/quickjs.test.mjs` (`npm test`) and timed in `examples/benchmark.mjs` (`npm run bench`).
 4. **Anti-Cheat Input-Buffer Privacy:** Buffered follow-up attacks (`actor.queue`, `actor.buffer`) live in canonical state for rollback accuracy and are scrubbed per viewer in one call via `projectState(state, viewerSide)`.
 
 ---
@@ -188,7 +188,7 @@ export function skeletalContact(
 ): Contact
 ```
 
-Builds a zero-allocation 5-substep continuous collision detector over 5-point skeletal pose tracks (`[leadFist, rearFist, head, chest, hips]` in local metres). Defaults to `headRadius = 0.205` m and `bodyRadius = 0.276` m. Deep-freezes all track arrays on construction and attaches `validateTracks` so `createCombat()` verifies `tracks.guard.length >= guardFrames` and `tracks[move].length >= move.duration` at startup. See [MOTIONS.md](./MOTIONS.md) for full coordinate and rig details.
+Builds a 5-substep continuous collision detector over 5-point skeletal pose tracks (`[leadFist, rearFist, head, chest, hips]` in local metres). Defaults to `headRadius = 0.205` m and `bodyRadius = 0.276` m. Deep-copies and freezes all track arrays once on construction so subsequent per-tick `detect()` sweeps perform zero temporary array allocations, and attaches `validateTracks` so `createCombat()` verifies `tracks.guard.length >= guardFrames` and `tracks[move].length >= move.duration` at startup. See [MOTIONS.md](./MOTIONS.md) for full coordinate and rig details.
 
 ---
 

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://static.bit.dev/teambit/schemas/schema.json",
+  "teambit.workspace/workspace": {
+    "name": "multyverz-packages-bit",
+    "icon": "https://static.bit.dev/brands/bit-logo-min.png",
+    "defaultDirectory": "{scope}/{name}",
+    "defaultScope": "multyverz.multiplayer",
+    "resolveAspectsFromNodeModules": true,
+    "resolveEnvsFromRoots": true
+  },
+  "teambit.dependencies/dependency-resolver": {
+    "packageManager": "teambit.dependencies/pnpm",
+    "allowScripts": {},
+    "rootComponents": true,
+    "policy": {
+      "dependencies": {
+        "@noble/curves": "1.9.1"
+      },
+      "peerDependencies": {}
+    }
+  },
+  "teambit.workspace/variants": {
+    "multiplayer": {
+      "teambit.pkg/pkg": {
+        "packageJson": {
+          "types": "./dist/index.d.ts",
+          "license": "MIT",
+          "repository": {
+            "type": "git",
+            "url": "git+https://github.com/multyverz/packages.git"
+          }
+        }
+      }
+    },
+    "fairness": {
+      "teambit.pkg/pkg": {
+        "packageJson": {
+          "types": "./dist/index.d.ts",
+          "exports": {
+            ".": {
+              "types": "./dist/index.d.ts",
+              "default": "./dist/index.js"
+            },
+            "./vectors": {
+              "types": "./dist/vectors.d.ts",
+              "default": "./dist/vectors.js"
+            }
+          },
+          "license": "Apache-2.0",
+          "repository": {
+            "type": "git",
+            "url": "git+https://github.com/multyverz/packages.git",
+            "directory": "packages/fair-randomness"
+          }
+        }
+      }
+    },
+    "combat": {
+      "teambit.pkg/pkg": {
+        "packageJson": {
+          "type": "module",
+          "main": "./dist/index.mjs",
+          "module": "./dist/index.mjs",
+          "types": "./dist/index.d.ts",
+          "exports": {
+            ".": {
+              "types": "./dist/index.d.ts",
+              "default": "./dist/index.mjs"
+            }
+          },
+          "license": "Apache-2.0",
+          "repository": {
+            "type": "git",
+            "url": "git+https://github.com/multyverz/packages.git",
+            "directory": "packages/combat"
+          }
+        }
+      }
+    }
+  },
+  "teambit.workspace/workspace-config-files": {
+    "enableWorkspaceConfigWrite": true
+  }
+}

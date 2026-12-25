@@ -1,4 +1,9 @@
 node_modules/
+bit/node_modules/
+bit/.bit/
+bit/public/
+bit/package.json
+bit/pnpm-lock.yaml
 dist/
 .turbo/
 packages/plugin-cli/templates/

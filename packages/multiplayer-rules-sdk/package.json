@@ -44,6 +44,9 @@
   "publishConfig": {
     "access": "public"
   },
+  "bit": {
+    "componentId": "multyverz.multiplayer/multiplayer-rules-sdk"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",

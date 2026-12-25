@@ -59,9 +59,9 @@ npm install
 | --- | --- | --- | --- | --- |
 | `mp-turn-table-v1` | Turn-based table / cards / board | `2` to `8` | `0 Hz` (event-driven) | Hidden-hand card duel demonstrating `projectForViewer` secret redaction and `ctx.rng.shuffle` |
 | `mp-realtime-arena-v1` | Real-time action / sports / combat | `1` to `16` | `10 Hz` or `20 Hz` | `20 Hz` multi-player arena with authoritative movement, collisions, and client input seq acks |
-| `mp-social-stage-v1` | Live trivia / party / audience stage | `1` to `32` | `0` to `4 Hz` | Multi-round live trivia stage keeping unrevealed answers private until round lock |
+| `mp-social-stage-v1` | Live trivia / party / audience stage | `1` to `32` | `0`, `1`, or `5 Hz` | Multi-round live trivia stage keeping unrevealed answers private until round lock |
 
-### Step 2: Run the Multi-Seat `20 Hz` QuickJS Split Preview
+### Step 2: Run the Multi-Seat QuickJS Split Preview
 
 ```bash
 plugin-cli dev --seats 4 --port 5173
@@ -71,7 +71,7 @@ plugin-cli dev --seats 4 --seed 0123456789abcdef0123456789abcdef0123456789abcdef
 
 What `plugin-cli dev` runs locally:
 * Bundles `src/rules.ts` into a zero-import ESM module and loads it inside a **real `QuickJS-WASM` isolate** (`16 MiB` heap ceiling, `512 KiB` stack ceiling, `Date` deleted, `Math.random()` poisoned, `MVZ-PFG-v1` `HMAC-SHA256` RNG stream).
-* Mounts `N` side-by-side `sandbox="allow-scripts"` + `default-src 'none'` opaque iframes (`--seats 4` by default) connected over `_multyverz` `postMessage` to an in-process `CreatorMatchRoom` loop.
+* Mounts `N` side-by-side `sandbox="allow-scripts"` + `default-src 'none'` opaque iframes (`--seats 4` by default) connected over `_multyverz` `postMessage` to an in-process `CreatorMatchRoom` loop stepping at the rules bundle's declared `tickHz` (`10` or `20 Hz` for `mp-realtime-arena-v1`, or event-driven / low-rate ticks for turn-based and social profiles).
 * **Hot Reload with Crash Isolation:** Saving `src/client.ts` or `src/rules.ts` rebuilds automatically; if a save fails compilation or static AST rules, the error banner displays while the active match keeps running uninterrupted.
 * **Deterministic Replay Inspector:** Click **Inspect Replay** in the preview header to re-execute the recorded `MatchLog` from step `0`, comparing every `stateDigest` and per-viewer `messagesDigest` and allowing frame-by-frame inspection of hidden vs projected state.
 
@@ -117,6 +117,6 @@ These source checks give early feedback. The sandboxed iframe, its policy and th
 
 `plugin-cli --version` prints the CLI version, and `plugin-cli <command> --help` lists the options of a command.
 
-### Stored Credentials
+### Stored Credentials & CI Environment Variables
 
-The API key is stored as plain text in `~/.multyverz/plugin-cli.json`. On macOS and Linux the folder has mode `0700` and the file mode `0600`, so only your user can read them. On Windows they have the permissions of your user profile. The key can manage every plugin in your organization: never put it in a plugin or in browser code.
+The API key saved by `plugin-cli config set` is stored as plain text in `~/.multyverz/plugin-cli.json`. On macOS and Linux the folder has mode `0700` and the file mode `0600`, so only your user can read them. On Windows they have the permissions of your user profile. For stateless CI pipelines, set `PLUGIN_CLI_SERVER_URL` and `PLUGIN_CLI_API_KEY` in the process environment to override `~/.multyverz/plugin-cli.json` without writing credentials to disk. The key can manage every plugin in your organization: never put it in a plugin or in browser code.

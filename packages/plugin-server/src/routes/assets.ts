@@ -5,7 +5,6 @@ import { getAsset } from '../db/index'
 import { createStorageAdapter } from '../storage/index'
 
 export const assetsRouter: ReturnType<typeof Router> = Router()
-const storage = createStorageAdapter()
 
 /**
  * GET /assets/:pluginId/:version/*
@@ -35,6 +34,7 @@ assetsRouter.get('/:pluginId/:version/*', async (req, res) => {
     (mime.lookup(filePath) || 'application/octet-stream')
 
   try {
+    const storage = createStorageAdapter()
     const data = await storage.get(storageKey)
     res.setHeader('Content-Type', contentType)
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')

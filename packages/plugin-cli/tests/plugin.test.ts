@@ -87,6 +87,31 @@ describe('config', () => {
       expect(statSync(join(home, '.multyverz')).mode & 0o777).toBe(0o700)
     }
   })
+
+  it('honors PLUGIN_CLI_SERVER_URL and PLUGIN_CLI_API_KEY environment overrides', async () => {
+    const home = tempDir()
+    const envGet = await new Promise<{ code: number; output: string }>((resolve) => {
+      execFile(
+        process.execPath,
+        [cli, 'config', 'get'],
+        {
+          cwd: home,
+          env: {
+            ...process.env,
+            HOME: home,
+            USERPROFILE: home,
+            PLUGIN_CLI_SERVER_URL: 'https://ci-registry.example/',
+            PLUGIN_CLI_API_KEY: 'ci-secret-token-9876',
+          },
+        },
+        (error, out, err) => resolve({ code: error ? Number(error.code) : 0, output: out + err }),
+      )
+    })
+    expect(envGet.code).toBe(0)
+    expect(envGet.output).toContain('https://ci-registry.example')
+    expect(envGet.output).toContain('***9876')
+    expect(envGet.output).not.toContain('ci-secret-token')
+  })
 })
 
 describe('publish', () => {

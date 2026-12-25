@@ -43,6 +43,9 @@
   "publishConfig": {
     "access": "public"
   },
+  "bit": {
+    "componentId": "multyverz.multiplayer/multiplayer-plugin-adapter"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",

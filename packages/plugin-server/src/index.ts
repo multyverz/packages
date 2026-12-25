@@ -1,6 +1,7 @@
 import 'express-async-errors'
 import express from 'express'
 import { convexConfig } from './db/index'
+import { createStorageAdapter } from './storage/index'
 import type { AuthenticatedRequest } from './middleware/auth'
 import cors from 'cors'
 import { pluginsRouter } from './routes/plugins'
@@ -9,6 +10,7 @@ import { requireAuth, requireDevAuth } from './middleware/auth'
 
 export function createApp(): ReturnType<typeof express> {
   convexConfig()
+  createStorageAdapter()
   const app = express()
 
   // ─── CORS ──────────────────────────────────────────────────────────────────
@@ -47,7 +49,7 @@ export function createApp(): ReturnType<typeof express> {
   if (local && process.env['SKIP_AUTH'] === 'true') {
     console.warn('[plugin-server] AUTH DISABLED for local development')
     app.use('/v2/plugins', (req, res, next) => {
-      ;(req as AuthenticatedRequest).orgId = process.env['RTK_ORG_ID'] ?? 'dev-org'
+      ;(req as AuthenticatedRequest).orgId = process.env['DEFAULT_ORG_ID'] ?? 'dev-org'
       res.locals.skipOwnership = true
       next()
     }, pluginsRouter)

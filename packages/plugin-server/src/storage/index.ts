@@ -15,6 +15,10 @@ export interface StorageAdapter {
   publicUrl(key: string): string
 }
 
+function stripTrailingSlashes(url: string): string {
+  return url.replace(/\/+$/, '')
+}
+
 // ─── Local filesystem adapter ─────────────────────────────────────────────────
 
 export class LocalStorageAdapter implements StorageAdapter {
@@ -23,7 +27,7 @@ export class LocalStorageAdapter implements StorageAdapter {
 
   constructor(basePath: string, publicBaseUrl: string) {
     this.basePath = path.resolve(basePath)
-    this.publicBaseUrl = publicBaseUrl
+    this.publicBaseUrl = stripTrailingSlashes(publicBaseUrl)
     mkdirSync(basePath, { recursive: true })
   }
 
@@ -85,7 +89,7 @@ export class S3StorageAdapter implements StorageAdapter {
     publicBaseUrl: string
   }) {
     this.bucket = config.bucket
-    this.publicBaseUrl = config.publicBaseUrl
+    this.publicBaseUrl = stripTrailingSlashes(config.publicBaseUrl)
     this.client = new S3Client({
       region: config.region,
       credentials: {
@@ -139,19 +143,24 @@ export function createStorageAdapter(): StorageAdapter {
   const adapter = process.env['STORAGE_ADAPTER'] ?? 'local'
 
   if (adapter === 's3' || adapter === 'r2') {
+    const publicBaseUrl = process.env['STORAGE_PUBLIC_URL']?.trim()
+    if (!publicBaseUrl) {
+      throw new Error('Missing required environment variable: STORAGE_PUBLIC_URL')
+    }
     const config = {
       bucket: process.env['STORAGE_S3_BUCKET'] ?? 'multiverz-plugin-fabric',
       region: process.env['STORAGE_S3_REGION'] ?? 'auto',
       accessKeyId: process.env['STORAGE_S3_ACCESS_KEY'] ?? '',
       secretAccessKey: process.env['STORAGE_S3_SECRET_KEY'] ?? '',
       ...(process.env['STORAGE_S3_ENDPOINT'] ? { endpoint: process.env['STORAGE_S3_ENDPOINT'] } : {}),
-      publicBaseUrl: process.env['STORAGE_PUBLIC_URL'] ?? 'https://your-cdn.com',
+      publicBaseUrl,
     }
     return new S3StorageAdapter(config)
   }
 
+  const port = process.env['PORT'] ?? '3001'
   return new LocalStorageAdapter(
     process.env['STORAGE_LOCAL_PATH'] ?? './plugin-assets',
-    process.env['STORAGE_PUBLIC_URL'] ?? 'http://localhost:3001',
+    process.env['STORAGE_PUBLIC_URL']?.trim() || `http://localhost:${port}`,
   )
 }

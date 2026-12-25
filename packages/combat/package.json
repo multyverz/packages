@@ -30,6 +30,10 @@
     "test": "node --test test/*.test.mjs",
     "bench": "node examples/benchmark.mjs"
   },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "quickjs-emscripten": "^0.32.0"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/multyverz/packages.git",

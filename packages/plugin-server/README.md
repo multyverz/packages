@@ -47,11 +47,11 @@ app.listen(port, () => {
 | `ALLOWED_ORIGINS` | empty | No | Comma-separated allowed CORS origins. Empty allows all. Requests without Origin are accepted. Allowed asset requests receive a wildcard response header. |
 | `NODE_ENV` | unset | No | Only `development` enables the local authentication options below. |
 | `SKIP_AUTH` | `false` | No | In development only, `true` bypasses Bearer and plugin ownership checks. Takes precedence over the static token. Use only on an isolated local server. |
-| `RTK_ORG_ID` | `dev-org` | Dev only | Organization for local token or bypass mode. |
-| `API_KEY_SECRET` | unset | Dev only | When set in development, `requireDevAuth` accepts this static Bearer token and still enforces ownership. |
+| `DEFAULT_ORG_ID` | `"dev-org"` | Dev only | Organization ID attached to requests in `SKIP_AUTH` or `API_KEY_SECRET` local development mode. |
+| `API_KEY_SECRET` | unset | Dev only | When set in `NODE_ENV=development` (and `SKIP_AUTH` is not `true`), `requireDevAuth` accepts this static Bearer token while still enforcing `DEFAULT_ORG_ID` ownership. |
 | `STORAGE_ADAPTER` | `"local"` | No | Asset backend selector: `"local"`, `"s3"`, or `"r2"`. |
 | `STORAGE_LOCAL_PATH` | `"./plugin-assets"` | Local | Filesystem directory for uploaded plugin bundles when `STORAGE_ADAPTER=local`. |
-| `STORAGE_PUBLIC_URL` | `http://localhost:3001` | No | Public server prefix written into `baseURL` on upload. Set this to the externally reachable server URL. |
+| `STORAGE_PUBLIC_URL` | `http://localhost:${PORT}` (`local`) / required (`s3`, `r2`) | Required for `s3` / `r2` | Public URL prefix written into `baseURL` on upload (`${STORAGE_PUBLIC_URL}/assets/${pluginId}/${version}` when `STORAGE_ADAPTER=local`, or `${STORAGE_PUBLIC_URL}/${pluginId}/${version}` when `STORAGE_ADAPTER` is `s3` or `r2`). Trailing slashes are stripped automatically. |
 | `STORAGE_S3_BUCKET` | `"multiverz-plugin-fabric"` | S3 / R2 | Target S3 or Cloudflare R2 bucket name. |
 | `STORAGE_S3_REGION` | `"auto"` | S3 / R2 | AWS region (use `"auto"` for Cloudflare R2). |
 | `STORAGE_S3_ACCESS_KEY` | `""` | S3 / R2 | S3 / R2 access key ID. |
@@ -115,7 +115,7 @@ Removes a plugin registration.
 
 ### `POST /v2/plugins/:id/publish`
 Publishes a new version (`multipart/form-data`, up to `50 MiB` per file via `multer`):
-* **With `files` attached:** Uploads every file under `${pluginId}/${version}/${relativePath}` to the configured `StorageAdapter` (`Cache-Control: public, max-age=31536000, immutable` on S3/R2), records asset metadata in the database, updates `base_url` to `${STORAGE_PUBLIC_URL}/assets/${pluginId}/${version}`, and sets `published: true`.
+* **With `files` attached:** Uploads every file under `${pluginId}/${version}/${relativePath}` to the configured `StorageAdapter` (`Cache-Control: public, max-age=31536000, immutable` on S3/R2), records asset metadata in the database, updates `base_url` via `storage.publicUrl("${pluginId}/${version}")` (`${STORAGE_PUBLIC_URL}/assets/${pluginId}/${version}` for `local`, `${STORAGE_PUBLIC_URL}/${pluginId}/${version}` for `s3`/`r2`), and sets `published: true`.
 * **Without `files` (metadata-only):** Marks `published: true` and updates `version` while keeping the self-hosted `base_url`.
 
 ### `POST /v2/plugins/:id/presets/:presetId` & `DELETE /v2/plugins/:id/presets/:presetId`

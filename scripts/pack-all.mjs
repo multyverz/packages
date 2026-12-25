@@ -23,14 +23,15 @@ fs.mkdirSync(outDir, { recursive: true });
 
 for (const rel of PACKAGES_IN_TOPOLOGICAL_ORDER) {
   const pkgDir = path.join(rootDir, rel);
+  const relOut = path.relative(pkgDir, outDir).replace(/\\/g, '/');
   console.log(`Packing ${rel} -> ${outDir}`);
   const res =
     process.platform === 'win32'
-      ? spawnSync('cmd.exe', ['/d', '/s', '/c', `pnpm pack --pack-destination "${outDir}"`], {
+      ? spawnSync('cmd.exe', ['/d', '/s', '/c', `pnpm pack --pack-destination ${relOut}`], {
           cwd: pkgDir,
           stdio: 'inherit',
         })
-      : spawnSync('pnpm', ['pack', '--pack-destination', outDir], {
+      : spawnSync('pnpm', ['pack', '--pack-destination', relOut], {
           cwd: pkgDir,
           stdio: 'inherit',
         });

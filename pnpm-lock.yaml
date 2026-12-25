@@ -27,7 +27,14 @@ importers:
         specifier: ^5.8.2
         version: 5.9.3
 
-  packages/combat: {}
+  packages/combat:
+    devDependencies:
+      esbuild:
+        specifier: 0.25.12
+        version: 0.25.12
+      quickjs-emscripten:
+        specifier: ^0.32.0
+        version: 0.32.0
 
   packages/fair-randomness:
     dependencies:

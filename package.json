@@ -9,6 +9,7 @@
     "test": "turbo run test",
     "clean": "turbo run clean",
     "pack:all": "node scripts/pack-all.mjs",
+    "bit:sync": "node scripts/sync-bit-workspace.mjs",
     "verify:tarballs": "node scripts/audit-publish-tarballs.mjs artifacts/tarballs",
     "release:gate": "pnpm run build && pnpm run typecheck && pnpm test && pnpm run pack:all && pnpm run verify:tarballs"
   },
