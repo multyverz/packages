@@ -1,0 +1,54 @@
+{
+  "name": "@multyverz/fair-randomness",
+  "version": "1.0.2",
+  "description": "Multyverz MVZ-PFG-v1 & Managed Game Fairness verifier, HMAC-SHA256 counter stream, 32-bit rejection sampler, and typed proof envelopes.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./vectors": {
+      "types": "./dist/vectors.d.ts",
+      "import": "./dist/vectors.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "example": "npm run build && node examples/verify-completed-spin.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@noble/curves": "1.9.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/multyverz/packages.git",
+    "directory": "packages/fair-randomness"
+  },
+  "bit": {
+    "componentId": "multyverz.fairness/fair-randomness"
+  },
+  "homepage": "https://github.com/multyverz/packages/tree/main/packages/fair-randomness#readme",
+  "bugs": {
+    "url": "https://github.com/multyverz/packages/issues"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "@multyverz/plugin-core",
+  "version": "1.0.6",
+  "description": "Host-side plugin manager, postMessage iframe bridge, and peer store sync layer for Multyverz",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/core.test.mjs",
+    "lint": "eslint src",
+    "clean": "rm -rf dist",
+    "prepack": "pnpm run build"
+  },
+  "peerDependencies": {
+    "@cloudflare/realtimekit": ">=0"
+  },
+  "peerDependenciesMeta": {
+    "@cloudflare/realtimekit": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "eventemitter3": "^5.0.1"
+  },
+  "devDependencies": {
+    "@cloudflare/realtimekit": "latest",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/multyverz/packages.git",
+    "directory": "packages/plugin-core"
+  },
+  "homepage": "https://github.com/multyverz/packages/tree/main/packages/plugin-core#readme",
+  "bugs": {
+    "url": "https://github.com/multyverz/packages/issues"
+  }
+}

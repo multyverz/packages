@@ -1,0 +1,12 @@
+{
+  "name": "Orb Rush",
+  "description": "Realtime arena at 20 Hz for up to 16 players",
+  "version": "1.0.0",
+  "pluginId": "starter-realtime-arena",
+  "multiplayer": {
+    "profile": "mp-realtime-arena-v1",
+    "rules": "src/rules.ts",
+    "client": "index.html",
+    "capabilities": ["multiplayer.room.match"]
+  }
+}

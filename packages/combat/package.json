@@ -1,0 +1,58 @@
+{
+  "name": "@multyverz/combat",
+  "version": "1.0.0",
+  "description": "Deterministic 60 Hz two-fighter combat engine, 5-point skeletal capsule sweep, rollback history, and multiplayer queue redaction",
+  "type": "module",
+  "main": "./index.mjs",
+  "module": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    }
+  },
+  "files": [
+    "index.mjs",
+    "skeletal.mjs",
+    "history.mjs",
+    "index.d.ts",
+    "examples",
+    "LICENSE",
+    "README.md",
+    "MOTIONS.md",
+    "AGENTS.md"
+  ],
+  "scripts": {
+    "build": "node --check index.mjs && node --check skeletal.mjs && node --check history.mjs",
+    "typecheck": "tsc --noEmit --strict --types --target ES2022 --module NodeNext --moduleResolution NodeNext index.d.ts",
+    "prepack": "npm run build && npm run typecheck",
+    "test": "node --test test/*.test.mjs",
+    "bench": "node examples/benchmark.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/multyverz/packages.git",
+    "directory": "packages/combat"
+  },
+  "keywords": [
+    "multyverz",
+    "combat",
+    "fighting",
+    "deterministic",
+    "rollback",
+    "quickjs"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "bit": {
+    "componentId": "multyverz.combat/combat"
+  },
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "homepage": "https://github.com/multyverz/packages/tree/main/packages/combat#readme",
+  "bugs": {
+    "url": "https://github.com/multyverz/packages/issues"
+  }
+}

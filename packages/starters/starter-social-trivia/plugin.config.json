@@ -1,0 +1,12 @@
+{
+  "name": "Quick Quiz",
+  "description": "Live trivia for up to 32 people, played with taps only",
+  "version": "1.0.0",
+  "pluginId": "starter-social-trivia",
+  "multiplayer": {
+    "profile": "mp-social-stage-v1",
+    "rules": "src/rules.ts",
+    "client": "index.html",
+    "capabilities": ["multiplayer.room.match"]
+  }
+}

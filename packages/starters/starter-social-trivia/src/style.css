@@ -1,0 +1,19 @@
+:root { font-family: 'Trebuchet MS', Verdana, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #ffe9d2; color: #2a1238; }
+main { max-width: 640px; margin: 0 auto; padding: 20px 16px; }
+#meta { margin: 0; min-height: 1.4em; font-variant-numeric: tabular-nums; }
+h1 { margin: 6px 0 16px; font-size: clamp(22px, 6vw, 34px); line-height: 1.2; }
+button { font: inherit; color: inherit; cursor: pointer; border: 2px solid #2a1238; border-radius: 8px; background: #fff; padding: 12px; }
+button:disabled { cursor: default; }
+button:focus-visible { outline: 3px solid #d1382c; outline-offset: 2px; }
+#choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+#choices[hidden] { display: none; }
+#choices button { text-align: left; }
+#choices .mine { background: #ffc857; }
+#choices .correct { background: #177245; color: #fff; }
+#start { background: #2a1238; color: #fff; padding: 12px 22px; }
+#reactions { display: flex; flex-wrap: wrap; gap: 6px; }
+#reactions button { padding: 6px 12px; font-size: 14px; border-width: 1px; }
+#scores { padding-left: 24px; line-height: 1.6; }
+#scores .me { font-weight: 700; }

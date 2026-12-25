@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.turbo/
+packages/plugin-cli/templates/
+packages/plugin-cli/tests/.tmp/
+artifacts/
+*.tgz
+*.log
+.DS_Store
+.env
+.env.*

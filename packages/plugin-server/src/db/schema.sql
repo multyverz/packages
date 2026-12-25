@@ -1,0 +1,9 @@
+-- DEPRECATED: This SQL schema is no longer used.
+--
+-- The database has been migrated from Supabase (PostgreSQL) to Convex.
+-- The schema is now defined in: packages/plugin-server/convex/schema.ts
+--
+-- To set up the database:
+--   1. Create a free Convex project at https://convex.dev
+--   2. Run `npx convex dev` in packages/plugin-server/
+--   3. Convex will automatically create the tables from convex/schema.ts

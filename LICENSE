@@ -1,0 +1,16 @@
+Multyverz Public SDKs & Deterministic Packages Repository
+
+Each package in `packages/*` is licensed under the license declared in its own `package.json` and `LICENSE` file:
+
+- `MIT` License:
+  - `@multyverz/plugin-core` (`packages/plugin-core/LICENSE`)
+  - `@multyverz/plugin-sdk` (`packages/plugin-sdk/LICENSE`)
+  - `@multyverz/plugin-server` (`packages/plugin-server/LICENSE`)
+  - `@multyverz/plugin-cli` (`packages/plugin-cli/LICENSE`)
+  - `@multyverz/multiplayer-protocol` (`packages/multiplayer-protocol/LICENSE`)
+  - `@multyverz/multiplayer-rules-sdk` (`packages/multiplayer-rules-sdk/LICENSE`)
+  - `@multyverz/multiplayer-plugin-adapter` (`packages/multiplayer-plugin-adapter/LICENSE`)
+
+- `Apache-2.0` License:
+  - `@multyverz/fair-randomness` (`packages/fair-randomness/LICENSE`)
+  - `@multyverz/combat` (`packages/combat/LICENSE`)

@@ -1,0 +1,65 @@
+{
+  "name": "@multyverz/multiplayer-protocol",
+  "version": "1.0.2",
+  "description": "Zero-dependency wire types, profile limits and hostile-payload validators for Multyverz creator multiplayer (MVZ-CREATOR-MP-v1)",
+  "type": "module",
+  "sideEffects": false,
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./fairness": {
+      "import": {
+        "types": "./dist/fairness.d.ts",
+        "default": "./dist/fairness.js"
+      },
+      "require": {
+        "types": "./dist/fairness.d.cts",
+        "default": "./dist/fairness.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "contract.lock.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "prepack": "pnpm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "contract:check": "node scripts/check-contract.mjs",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^3.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/multyverz/packages.git",
+    "directory": "packages/multiplayer-protocol"
+  },
+  "homepage": "https://github.com/multyverz/packages/tree/main/packages/multiplayer-protocol#readme",
+  "bugs": {
+    "url": "https://github.com/multyverz/packages/issues"
+  }
+}

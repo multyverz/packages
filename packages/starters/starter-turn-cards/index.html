@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Match Five</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main>
+      <ul id="players" aria-label="Players"></ul>
+      <section id="table">
+        <button id="deck" type="button" disabled></button>
+        <div id="top" aria-live="polite"></div>
+      </section>
+      <p id="status" role="status"></p>
+      <button id="start" type="button" hidden></button>
+      <div id="hand" aria-label="Your hand"></div>
+    </main>
+    <script type="module" src="./src/client.ts"></script>
+  </body>
+</html>

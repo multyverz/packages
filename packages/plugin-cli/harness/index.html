@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multiplayer preview</title>
+    <link rel="stylesheet" href="/harness.css" />
+  </head>
+  <body>
+    <header>
+      <strong id="title">Starting...</strong>
+      <span id="room"></span>
+      <span class="spacer"></span>
+      <button id="restart" type="button">Restart match</button>
+      <button id="end" type="button">End match</button>
+      <button id="inspect" type="button">Inspect replay</button>
+    </header>
+    <pre id="error" role="alert" hidden></pre>
+    <main id="seats"></main>
+    <aside id="inspector" aria-label="Replay inspector" hidden>
+      <div class="bar">
+        <strong id="verdict" role="status"></strong>
+        <span class="spacer"></span>
+        <label><input id="ticks" type="checkbox" /> Show ticks</label>
+        <button id="refresh" type="button">Refresh</button>
+        <button id="close" type="button">Close</button>
+      </div>
+      <div class="columns">
+        <ol id="steps"></ol>
+        <section>
+          <div class="bar">
+            <button id="previous" type="button">Previous</button>
+            <button id="next" type="button">Next</button>
+            <label>Show <select id="viewer"></select></label>
+          </div>
+          <pre id="detail"></pre>
+        </section>
+      </div>
+    </aside>
+    <script type="module" src="/harness.js"></script>
+  </body>
+</html>

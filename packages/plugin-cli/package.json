@@ -1,0 +1,71 @@
+{
+  "name": "@multyverz/plugin-cli",
+  "version": "1.1.0",
+  "description": "CLI for creating, previewing and managing multyverz plugins",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "plugin-cli": "./bin/plugin-cli.mjs",
+    "multyverz-plugin": "./bin/plugin-cli.mjs"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "harness",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && node scripts/copy-templates.mjs",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --dir tests --testTimeout 30000",
+    "lint": "eslint src",
+    "clean": "rm -rf dist templates",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@multyverz/multiplayer-protocol": "workspace:^",
+    "@multyverz/multiplayer-rules-sdk": "workspace:^",
+    "@multyverz/plugin-core": "workspace:*",
+    "acorn": "^8.14.0",
+    "archiver": "^7.0.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "conf": "^13.0.0",
+    "esbuild": "^0.25.0",
+    "form-data": "^4.0.0",
+    "glob": "^10.4.0",
+    "inquirer": "^9.3.0",
+    "node-fetch": "^3.3.2",
+    "ora": "^8.0.0",
+    "quickjs-emscripten": "^0.32.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@multyverz/multiplayer-plugin-adapter": "workspace:^",
+    "@types/archiver": "^6.0.2",
+    "@types/inquirer": "^9.0.7",
+    "@types/node": "^20.0.0",
+    "@types/uuid": "^9.0.8",
+    "typescript": "^5.4.0",
+    "vitest": "^3.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/multyverz/packages.git",
+    "directory": "packages/plugin-cli"
+  },
+  "homepage": "https://github.com/multyverz/packages/tree/main/packages/plugin-cli#readme",
+  "bugs": {
+    "url": "https://github.com/multyverz/packages/issues"
+  }
+}

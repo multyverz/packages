@@ -1,0 +1,51 @@
+{
+  "name": "@multyverz/plugin-sdk",
+  "version": "1.0.1",
+  "description": "Guest iframe SDK for Multyverz plugins with room presence, custom events, and synchronized key-value stores",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/sdk.test.mjs",
+    "lint": "eslint src",
+    "clean": "rm -rf dist",
+    "prepack": "pnpm run build"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0"
+  },
+  "keywords": [
+    "plugin",
+    "sdk",
+    "multyverz"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/multyverz/packages.git",
+    "directory": "packages/plugin-sdk"
+  },
+  "homepage": "https://github.com/multyverz/packages/tree/main/packages/plugin-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/multyverz/packages/issues"
+  }
+}

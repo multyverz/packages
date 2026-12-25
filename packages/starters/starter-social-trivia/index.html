@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quick Quiz</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main>
+      <p id="meta"></p>
+      <h1 id="prompt"></h1>
+      <div id="choices"></div>
+      <button id="start" type="button" hidden></button>
+      <p id="status" role="status"></p>
+      <div id="reactions" aria-label="Reactions"></div>
+      <ol id="scores" aria-label="Scores"></ol>
+    </main>
+    <script type="module" src="./src/client.ts"></script>
+  </body>
+</html>

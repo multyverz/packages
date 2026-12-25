@@ -1,0 +1,32 @@
+{
+  "name": "@multyverz/packages-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Official monorepo for public @multyverz/* npm packages and Bit Cloud components",
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "clean": "turbo run clean",
+    "pack:all": "node scripts/pack-all.mjs",
+    "verify:tarballs": "node scripts/audit-publish-tarballs.mjs artifacts/tarballs",
+    "release:gate": "pnpm run build && pnpm run typecheck && pnpm test && pnpm run pack:all && pnpm run verify:tarballs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.2.0",
+    "turbo": "^2.4.0",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "esbuild": "0.25.12"
+    }
+  },
+  "packageManager": "pnpm@9.0.0"
+}

@@ -1,0 +1,43 @@
+# `@multyverz/*` Packages
+
+Official monorepo for all public `@multyverz/*` npm packages and Bit Cloud components (`https://bit.cloud/multyverz`).
+
+## Package & Component Matrix
+
+| Package | Version | License | Bit Cloud Component | Description |
+| --- | --- | --- | --- | --- |
+| [`@multyverz/plugin-core`](./packages/plugin-core) | `1.0.6` | `MIT` | npm only | Host-side plugin registry loader, `_multyverz` `postMessage` bridge, and `StoreSyncManager` |
+| [`@multyverz/plugin-sdk`](./packages/plugin-sdk) | `1.0.1` | `MIT` | npm only | Zero-dependency guest iframe SDK for room presence, custom events, and synchronized stores |
+| [`@multyverz/plugin-server`](./packages/plugin-server) | `1.1.3` | `MIT` | npm only | Self-hosted Express + Convex + S3/local plugin registry and static bundle server |
+| [`@multyverz/plugin-cli`](./packages/plugin-cli) | `1.1.0` | `MIT` | npm only | CLI scaffolder, `20 Hz` 4-seat QuickJS-WASM multiplayer preview, and dual-artifact builder |
+| [`@multyverz/multiplayer-protocol`](./packages/multiplayer-protocol) | `1.0.2` | `MIT` | `multyverz.multiplayer/multiplayer-protocol` | Zero-dependency wire contracts, profile ceilings, intent validator, and `./fairness` match RNG |
+| [`@multyverz/multiplayer-rules-sdk`](./packages/multiplayer-rules-sdk) | `1.0.2` | `MIT` | `multyverz.multiplayer/multiplayer-rules-sdk` | `defineMultiplayerRules`, determinism globals harness, bot fuzzer, and replay verifier |
+| [`@multyverz/multiplayer-plugin-adapter`](./packages/multiplayer-plugin-adapter) | `1.0.2` | `MIT` | `multyverz.multiplayer/multiplayer-plugin-adapter` | Zero-network `sandbox="allow-scripts"` iframe client (`createMultiplayerPluginClient`) |
+| [`@multyverz/fair-randomness`](./packages/fair-randomness) | `1.0.2` | `Apache-2.0` | `multyverz.fairness/fair-randomness` | `MVZ-PFG-v1` canonical JSON, `HMAC-SHA256` rejection sampler, `drand` `BLS12-381` verifier, and `verifySettlementReceipt` |
+| [`@multyverz/combat`](./packages/combat) | `1.0.0` | `Apache-2.0` | `multyverz.combat/combat` | Deterministic `60 Hz` two-fighter simulation, zero-allocation 5-point `skeletalContact`, rollback `createHistory`, and `projectState` |
+
+## Topological Publish Order
+
+Always pack and publish with `pnpm` (so `workspace:^` and `workspace:*` rewrite to exact semver ranges) in strict dependency order:
+
+1. **Tier 0 (zero workspace runtime dependencies):**
+   * `@multyverz/multiplayer-protocol` (`1.0.2`)
+   * `@multyverz/plugin-core` (`1.0.6`)
+   * `@multyverz/plugin-sdk` (`1.0.1`)
+   * `@multyverz/plugin-server` (`1.1.3`)
+   * `@multyverz/fair-randomness` (`1.0.2`)
+   * `@multyverz/combat` (`1.0.0`)
+2. **Tier 1 (depends on `@multyverz/multiplayer-protocol`):**
+   * `@multyverz/multiplayer-rules-sdk` (`1.0.2`)
+   * `@multyverz/multiplayer-plugin-adapter` (`1.0.2`)
+3. **Tier 2 (depends on `multiplayer-protocol`, `multiplayer-rules-sdk`, `multiplayer-plugin-adapter`, and `plugin-core`):**
+   * `@multyverz/plugin-cli` (`1.1.0`)
+
+## Development & Release Gate
+
+```bash
+pnpm install
+pnpm run release:gate
+```
+
+`pnpm run release:gate` compiles all 9 packages from source, runs strict TypeScript checks, executes every unit and QuickJS-WASM integration test suite, packs all 9 `.tgz` tarballs into `artifacts/tarballs/`, and runs `scripts/audit-publish-tarballs.mjs` to verify compiled entrypoints, `.d.ts` declarations, rewritten semver dependencies, `LICENSE` and `README.md` presence, and copy/security hygiene inside every tarball.

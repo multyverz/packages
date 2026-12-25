@@ -1,0 +1,21 @@
+{
+  "name": "starter-turn-cards",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "plugin-cli dev --seats 4",
+    "build": "plugin-cli build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --testTimeout 20000"
+  },
+  "dependencies": {
+    "@multyverz/multiplayer-plugin-adapter": "workspace:^",
+    "@multyverz/multiplayer-rules-sdk": "workspace:^"
+  },
+  "devDependencies": {
+    "@multyverz/plugin-cli": "workspace:^",
+    "typescript": "^5.4.0",
+    "vitest": "^3.2.0"
+  }
+}

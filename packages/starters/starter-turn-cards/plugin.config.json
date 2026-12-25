@@ -1,0 +1,12 @@
+{
+  "name": "Match Five",
+  "description": "Turn-based card game with hidden hands for 2 to 8 players",
+  "version": "1.0.0",
+  "pluginId": "starter-turn-cards",
+  "multiplayer": {
+    "profile": "mp-turn-table-v1",
+    "rules": "src/rules.ts",
+    "client": "index.html",
+    "capabilities": ["multiplayer.room.match"]
+  }
+}
