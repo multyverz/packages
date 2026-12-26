@@ -11,69 +11,38 @@
 {
     "combat": {
         "name": "combat",
-        "scope": "",
-        "version": "",
-        "defaultScope": "multyverz.combat",
+        "scope": "multyverz.combat",
+        "version": "1.0.0",
         "mainFile": "index.mjs",
-        "rootDir": "combat/combat",
-        "nextVersion": {
-            "version": "1.0.0",
-            "message": "Stage 1.0.0 release",
-            "username": "multyverz",
-            "email": "trentdavisinc@gmail.com"
-        }
+        "rootDir": "combat/combat"
     },
     "fair-randomness": {
         "name": "fair-randomness",
         "scope": "multyverz.fairness",
-        "version": "1.0.1",
+        "version": "1.0.2",
         "mainFile": "index.ts",
-        "rootDir": "fairness/fair-randomness",
-        "nextVersion": {
-            "version": "1.0.2",
-            "message": "Stage 1.0.2 release",
-            "username": "multyverz",
-            "email": "trentdavisinc@gmail.com"
-        }
+        "rootDir": "fairness/fair-randomness"
     },
     "multiplayer-plugin-adapter": {
         "name": "multiplayer-plugin-adapter",
         "scope": "multyverz.multiplayer",
-        "version": "1.0.1",
+        "version": "1.0.2",
         "mainFile": "index.ts",
-        "rootDir": "multiplayer/multiplayer-plugin-adapter",
-        "nextVersion": {
-            "version": "1.0.2",
-            "message": "Stage 1.0.2 release",
-            "username": "multyverz",
-            "email": "trentdavisinc@gmail.com"
-        }
+        "rootDir": "multiplayer/multiplayer-plugin-adapter"
     },
     "multiplayer-protocol": {
         "name": "multiplayer-protocol",
         "scope": "multyverz.multiplayer",
-        "version": "1.0.1",
+        "version": "1.0.2",
         "mainFile": "index.ts",
-        "rootDir": "multiplayer/multiplayer-protocol",
-        "nextVersion": {
-            "version": "1.0.2",
-            "message": "Stage 1.0.2 release",
-            "username": "multyverz",
-            "email": "trentdavisinc@gmail.com"
-        }
+        "rootDir": "multiplayer/multiplayer-protocol"
     },
     "multiplayer-rules-sdk": {
         "name": "multiplayer-rules-sdk",
         "scope": "multyverz.multiplayer",
-        "version": "1.0.1",
+        "version": "1.0.2",
         "mainFile": "index.ts",
-        "rootDir": "multiplayer/multiplayer-rules-sdk",
-        "nextVersion": {
-            "version": "1.0.2",
-            "message": "Stage 1.0.2 release",
-            "username": "multyverz",
-            "email": "trentdavisinc@gmail.com"
-        }
+        "rootDir": "multiplayer/multiplayer-rules-sdk"
     },
     "$schema-version": "17.0.0"
 }
