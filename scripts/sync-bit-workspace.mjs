@@ -3,7 +3,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const bitDir = path.join(rootDir, 'bit');
+// `--out <dir>` writes the synced component trees somewhere else, so verify-bit-workspace.mjs can
+// regenerate them into a temporary directory and compare them against the committed bit/ trees.
+const outFlag = process.argv.indexOf('--out');
+const bitDir = outFlag >= 0 && process.argv[outFlag + 1] ? path.resolve(process.argv[outFlag + 1]) : path.join(rootDir, 'bit');
 
 function ensureCleanDir(dir) {
   fs.rmSync(dir, { recursive: true, force: true });
@@ -89,4 +92,4 @@ function rewriteMultiplayerTs(source) {
   }
 }
 
-console.log('Synchronized all 5 Bit components from packages/* into bit/*');
+console.log(`Synchronized all 5 Bit components from packages/* into ${path.relative(rootDir, bitDir) || bitDir}`);

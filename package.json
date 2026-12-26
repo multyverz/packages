@@ -10,8 +10,9 @@
     "clean": "turbo run clean",
     "pack:all": "node scripts/pack-all.mjs",
     "bit:sync": "node scripts/sync-bit-workspace.mjs",
+    "bit:verify": "node scripts/verify-bit-workspace.mjs",
     "verify:tarballs": "node scripts/audit-publish-tarballs.mjs artifacts/tarballs",
-    "release:gate": "pnpm run build && pnpm run typecheck && pnpm test && pnpm run pack:all && pnpm run verify:tarballs"
+    "release:gate": "pnpm run bit:verify && pnpm run build && pnpm run typecheck && pnpm test && pnpm run pack:all && pnpm run verify:tarballs"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",
